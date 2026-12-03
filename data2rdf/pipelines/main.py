@@ -20,13 +20,11 @@ from pydantic import (  # isort:skip
     model_validator,
 )
 
-
 if TYPE_CHECKING:
     from data2rdf import BasicConceptMapping
 
 
 class Data2RDF(BaseModel):
-
     """
     Data2rdf pipeline.
 

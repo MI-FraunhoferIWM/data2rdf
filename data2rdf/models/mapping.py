@@ -1,6 +1,5 @@
 """Mapping models for data2rdf"""
 
-
 from typing import List, Optional, Union
 
 from pydantic import (

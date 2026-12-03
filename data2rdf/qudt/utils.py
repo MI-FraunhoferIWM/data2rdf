@@ -1,4 +1,5 @@
 """Data2RDF utils"""
+
 import tempfile
 import warnings
 from functools import lru_cache
