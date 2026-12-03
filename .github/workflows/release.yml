@@ -44,6 +44,11 @@ jobs:
 
         needs: [build]
         runs-on: ubuntu-latest
+        # Trusted Publishing: PyPI authenticates this workflow with a
+        # short-lived OIDC token instead of a stored API token
+        permissions:
+            contents: write  # create the GitHub release
+            id-token: write  # authenticate with (Test) PyPI
 
         steps:
             - uses: actions/download-artifact@v8
@@ -56,8 +61,6 @@ jobs:
               uses: pypa/gh-action-pypi-publish@release/v1
               if: startsWith(github.ref, 'refs/heads/release/')
               with:
-                  user: __token__
-                  password: ${{ secrets.TEST_PYPI_API_TOKEN }}
                   repository-url: https://test.pypi.org/legacy/
                   skip-existing: true
 
@@ -72,6 +75,3 @@ jobs:
             - name: Publish distribution on PyPI
               uses: pypa/gh-action-pypi-publish@release/v1
               if: startsWith(github.ref, 'refs/tags/v')
-              with:
-                  user: __token__
-                  password: ${{ secrets.PYPI_API_TOKEN }}
