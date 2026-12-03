@@ -53,10 +53,8 @@ def load_mapping_file(
 
     """
     if not isinstance(mapping, (str, list)):
-        raise TypeError(
-            f"""Mapping file must be of type `{str}` or `{list}`,
-            not `{type(mapping)}`."""
-        )
+        raise TypeError(f"""Mapping file must be of type `{str}` or `{list}`,
+            not `{type(mapping)}`.""")
     if isinstance(mapping, str):
         if mapping.endswith("xlsx"):
             mapping_df = pd.read_excel(

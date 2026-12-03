@@ -21,7 +21,6 @@ from pydantic import (  # isort:skip
     AnyUrl,
 )
 
-
 if TYPE_CHECKING:
     import pandas as pd
 
@@ -231,9 +230,9 @@ class ABoxBaseParser(AnyBoxBaseParser):
                 },
             }
             if hasattr(metadatum, "measurement_unit"):
-                prop[
-                    "measurement_unit"
-                ] = metadatum.measurement_unit.model_dump(exclude={"config"})
+                prop["measurement_unit"] = (
+                    metadatum.measurement_unit.model_dump(exclude={"config"})
+                )
             metadata.append(prop)
         if not isinstance(schema, type(None)):
             metadata = schema(metadata)

@@ -1,4 +1,5 @@
 """data2rdf pytest utilty"""
+
 import random
 import string
 import time

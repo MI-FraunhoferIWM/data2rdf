@@ -1,4 +1,5 @@
 """Test custom relations for JSON parser"""
+
 import pytest
 
 DATA = {
