@@ -79,7 +79,7 @@ class ClassTypeGraph(BasicGraphModel):
     def json_ld(self) -> "Dict[str, Any]":
         annotations = {
             model.relation: (
-                apply_datatype(model)
+                apply_datatype(model.value, model.datatype)
                 if model.datatype
                 else detect_datatype(str(model.value))
             )
@@ -95,7 +95,7 @@ class ClassTypeGraph(BasicGraphModel):
         }
         properties = {
             model.relation: (
-                apply_datatype(model)
+                apply_datatype(model.value, model.datatype)
                 if model.datatype
                 else detect_datatype(str(model.value))
             )
