@@ -1,6 +1,5 @@
 """Data2RDF model utilities"""
 
-import ast
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -23,12 +22,31 @@ def is_float(s):
         return False
 
 
+# lexical forms of xsd:boolean, plus Python's spelling (str(True) is "True")
+_TRUE = {"true", "1"}
+_FALSE = {"false", "0"}
+
+
 def is_bool(s):
-    try:
-        ast.literal_eval(s)
+    """Whether `s` is a boolean or spells one (`true`/`false`, any case).
+
+    `1` and `0` are valid xsd:boolean values too, but are detected as
+    integers; they are accepted when the datatype is set explicitly."""
+    return isinstance(s, bool) or (
+        isinstance(s, str) and s.strip().lower() in {"true", "false"}
+    )
+
+
+def to_bool(value) -> bool:
+    """Convert a boolean, `true`/`false`/`1`/`0` (any case) or 1/0 to bool."""
+    if isinstance(value, bool):
+        return value
+    text = str(value).strip().lower()
+    if text in _TRUE:
         return True
-    except Exception:
+    if text in _FALSE:
         return False
+    raise ValueError(f"`{value}` is not a valid xsd:boolean.")
 
 
 def is_uri(s):
@@ -41,15 +59,16 @@ def is_uri(s):
 
 def detect_datatype(value) -> "Dict[str, Any]":
     """Return json with value definition"""
-    if is_integer(value):
+    # booleans first: bool is a subclass of int
+    if is_bool(value):
+        dtype = "xsd:boolean"
+        value = to_bool(value)
+    elif is_integer(value):
         dtype = "xsd:integer"
         value = int(value)
     elif is_float(value):
         dtype = "xsd:float"
         value = float(value)
-    elif is_bool(value):
-        dtype = "xsd:boolean"
-        value = ast.literal_eval(value)
     elif is_uri(value):
         dtype = "xsd:anyURI"
         value = str(value)
@@ -84,8 +103,9 @@ def apply_datatype(value: "Any", datatype: str) -> "Dict[str, Any]":
         value = int(value)
     elif datatype == "float":
         value = float(value)
-    elif datatype == "bool":
-        value = ast.literal_eval(value)
+    elif datatype in ("bool", "boolean"):
+        datatype = "boolean"
+        value = to_bool(value)
     elif datatype == "anyURI":
         value = str(value)
     elif datatype == "string":
