@@ -123,8 +123,7 @@ class Data2RDF(BaseModel):
         return graph
 
     @model_validator(mode="after")
-    @classmethod
-    def run_pipeline(cls, self: "Data2RDF") -> "Data2RDF":
+    def run_pipeline(self: "Data2RDF") -> "Data2RDF":
         """Run pipeline."""
         self.parser = self.parser(
             raw_data=self.raw_data,

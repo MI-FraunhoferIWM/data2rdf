@@ -108,9 +108,7 @@ class BasicSuffixModel(BaseConfigModel):
         return value
 
     @model_validator(mode="after")
-    @classmethod
     def validate_suffix(
-        cls,
         self: "BasicSuffixModel",
     ) -> "BasicSuffixModel":
         """Return suffix for individal"""

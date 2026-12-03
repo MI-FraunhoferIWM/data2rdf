@@ -165,8 +165,7 @@ class ABoxBaseMapping(BasicConceptMapping, BasicSuffixModel):
             return value
 
     @model_validator(mode="after")
-    @classmethod
-    def validate_model(cls, self: "ABoxBaseMapping") -> "ABoxBaseMapping":
+    def validate_model(self: "ABoxBaseMapping") -> "ABoxBaseMapping":
         """Validate model"""
         if (
             self.value_location
