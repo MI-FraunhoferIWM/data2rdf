@@ -82,8 +82,7 @@ class Config(BaseSettings):
     model_config = ConfigDict(extra="ignore")
 
     @model_validator(mode="after")
-    @classmethod
-    def validate_config(cls, self: "Config") -> "Config":
+    def validate_config(self: "Config") -> "Config":
         for key, value in self.__class__.model_fields.items():
             if isinstance(value, AnyUrl):
                 setattr(self, key, str(value))

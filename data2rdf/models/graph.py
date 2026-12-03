@@ -142,8 +142,7 @@ class MeasurementUnit(BaseConfigModel):
     )
 
     @model_validator(mode="after")
-    @classmethod
-    def validate_measurement_unit(cls, self) -> "MeasurementUnit":
+    def validate_measurement_unit(self) -> "MeasurementUnit":
         unit = _get_qudt_label_and_symbol(
             self.iri, self.config.qudt_units, self.config.language
         )
@@ -230,8 +229,7 @@ class QuantityGraph(BasicGraphModel, BasicSuffixModel):
         return value
 
     @model_validator(mode="after")
-    @classmethod
-    def validate_quantity_graph(cls, self) -> "QuantityGraph":
+    def validate_quantity_graph(self) -> "QuantityGraph":
         if not self.measurement_unit and self.unit:
             self.measurement_unit = MeasurementUnit(iri=self.unit)
         if self.measurement_unit and not self.unit:
@@ -327,8 +325,7 @@ class PropertyGraph(BasicGraphModel, BasicSuffixModel):
         return value
 
     @model_validator(mode="after")
-    @classmethod
-    def validate_value(cls, self: "PropertyGraph") -> "PropertyGraph":
+    def validate_value(self: "PropertyGraph") -> "PropertyGraph":
         """
         Validate value of a property graph.
 
@@ -340,8 +337,7 @@ class PropertyGraph(BasicGraphModel, BasicSuffixModel):
         return self
 
     @model_validator(mode="after")
-    @classmethod
-    def validate_property_graph(cls, self: "PropertyGraph") -> "PropertyGraph":
+    def validate_property_graph(self: "PropertyGraph") -> "PropertyGraph":
         """Validate property graph in order to generate annotations"""
         if self.annotation:
             if str(self.annotation).endswith(self.config.separator):
