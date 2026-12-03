@@ -100,12 +100,10 @@ class AnyBoxBaseParser(BaseParser):
         return graph
 
     @model_validator(mode="after")
-    @classmethod
-    def run_parser(cls, self: "BaseParser") -> "BaseParser":
+    def run_parser(self: "BaseParser") -> "BaseParser":
         """
         Runs the parser for the given data file and mapping.
 
-        This function is a class method that takes in a `self` parameter, which is an instance of the `BaseParser` class.
         It loads the data file using the `_load_data_file` method and loads the mapping file using the `load_mapping_file` function.
         It then runs the parser using the `_run_parser` method and returns the parsed `BaseParser` instance.
 
@@ -116,11 +114,11 @@ class AnyBoxBaseParser(BaseParser):
             BaseParser: The parsed `BaseParser` instance.
         """
 
-        datafile: Any = cls._load_data_file(self)
+        datafile: Any = type(self)._load_data_file(self)
         mapping: "Dict[str, BaseParser]" = load_mapping_file(
             self.mapping, self.config, self.mapping_model
         )
-        cls._run_parser(self, datafile, mapping)
+        type(self)._run_parser(self, datafile, mapping)
         return self
 
 
@@ -287,8 +285,7 @@ class BaseFileParser(BaseParser):
         return self._tbox
 
     @model_validator(mode="after")
-    @classmethod
-    def execute_parser(cls, self: "BaseFileParser") -> "BaseFileParser":
+    def execute_parser(self: "BaseFileParser") -> "BaseFileParser":
         """
         Validates the parser model and executes the parser based on the specified mode.
 
